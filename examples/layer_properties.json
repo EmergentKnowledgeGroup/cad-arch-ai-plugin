@@ -1,0 +1,32 @@
+{
+  "WALLS": {
+    "color": 1,
+    "linetype": "Continuous",
+    "lineweight": 50,
+    "locked": false
+  },
+  "DOORS": {
+    "color": 3,
+    "linetype": "Continuous",
+    "lineweight": 35,
+    "locked": false
+  },
+  "WINDOWS": {
+    "color": 5,
+    "linetype": "Continuous",
+    "lineweight": 35,
+    "locked": false
+  },
+  "DIMENSIONS": {
+    "color": 7,
+    "linetype": "Continuous",
+    "lineweight": 25,
+    "locked": true
+  },
+  "TEXT": {
+    "color": 2,
+    "linetype": "Continuous",
+    "lineweight": 25,
+    "locked": false
+  }
+}

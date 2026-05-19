@@ -1,0 +1,13 @@
+# Core dependencies
+ezdxf>=1.1.0
+
+# AI features (optional but recommended)
+openai>=1.0.0
+
+# Windows COM automation (Windows only)
+comtypes>=1.2.0; sys_platform == 'win32'
+
+# Development dependencies (optional)
+# pytest>=7.0.0
+# black>=23.0.0
+# flake8>=6.0.0
