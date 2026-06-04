@@ -1,0 +1,106 @@
+{
+  "fixture_name": "public_architecture_layout_parser_smoke_v1",
+  "rules": {
+    "min_ramp_slope_ratio": 12,
+    "min_egress_width_in": 44
+  },
+  "layouts": [
+    {
+      "id": "clean_public_lobby",
+      "description": "Synthetic lobby with labeled room, compliant ramp, and clear egress.",
+      "entities": [
+        {
+          "id": "wall-north",
+          "type": "wall",
+          "start": { "x": 0, "y": 240 },
+          "end": { "x": 360, "y": 240 },
+          "layer": "A-WALL"
+        },
+        {
+          "id": "wall-south",
+          "type": "wall",
+          "start": { "x": 0, "y": 0 },
+          "end": { "x": 360, "y": 0 },
+          "layer": "A-WALL"
+        },
+        {
+          "id": "room-lobby",
+          "type": "room",
+          "label": "Lobby",
+          "area_sqft": 720
+        },
+        {
+          "id": "ramp-main",
+          "type": "ramp",
+          "start": { "x": 24, "y": 36 },
+          "end": { "x": 168, "y": 36 },
+          "rise_in": 12
+        },
+        {
+          "id": "egress-main",
+          "type": "egress_path",
+          "width_in": 48,
+          "start": { "x": 48, "y": 120 },
+          "end": { "x": 320, "y": 120 }
+        }
+      ],
+      "expected": {
+        "status": "pass",
+        "entity_counts": {
+          "wall": 2,
+          "room": 1,
+          "ramp": 1,
+          "egress_path": 1
+        },
+        "finding_rules": []
+      }
+    },
+    {
+      "id": "flagged_training_plan",
+      "description": "Synthetic plan that intentionally violates ramp and egress rules.",
+      "entities": [
+        {
+          "id": "wall-demo",
+          "type": "wall",
+          "start": { "x": 0, "y": 120 },
+          "end": { "x": 240, "y": 120 },
+          "layer": "A-WALL"
+        },
+        {
+          "id": "room-missing-label",
+          "type": "room",
+          "label": "",
+          "area_sqft": 300
+        },
+        {
+          "id": "ramp-short",
+          "type": "ramp",
+          "start": { "x": 12, "y": 24 },
+          "end": { "x": 96, "y": 24 },
+          "rise_in": 10
+        },
+        {
+          "id": "egress-tight",
+          "type": "egress_path",
+          "width_in": 36,
+          "start": { "x": 48, "y": 60 },
+          "end": { "x": 196, "y": 60 }
+        }
+      ],
+      "expected": {
+        "status": "fail",
+        "entity_counts": {
+          "wall": 1,
+          "room": 1,
+          "ramp": 1,
+          "egress_path": 1
+        },
+        "finding_rules": [
+          "egress_width",
+          "ramp_slope",
+          "room_label"
+        ]
+      }
+    }
+  ]
+}

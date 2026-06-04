@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "fixture": "public_architecture_layout_parser_smoke_v1",
+  "public_safety": {
+    "uses_private_drawings": false,
+    "requires_autocad": false,
+    "requires_credentials": false,
+    "uses_live_services": false
+  },
+  "summary": {
+    "layouts_checked": 2,
+    "passed": 1,
+    "expected_failures": 1,
+    "failed": 0,
+    "unexpected_passes": 0,
+    "line": "CAD fixture parser smoke: 2 layouts checked, 1 passed, 1 expected failure, 0 failed, 0 unexpected passes"
+  },
+  "results": [
+    {
+      "layout_id": "clean_public_lobby",
+      "description": "Synthetic lobby with labeled room, compliant ramp, and clear egress.",
+      "entity_counts": {
+        "wall": 2,
+        "room": 1,
+        "ramp": 1,
+        "egress_path": 1
+      },
+      "expected_entity_counts": {
+        "wall": 2,
+        "room": 1,
+        "ramp": 1,
+        "egress_path": 1
+      },
+      "status": "pass",
+      "expected_status": "pass",
+      "matched_expectation": true,
+      "findings": []
+    },
+    {
+      "layout_id": "flagged_training_plan",
+      "description": "Synthetic plan that intentionally violates ramp and egress rules.",
+      "entity_counts": {
+        "wall": 1,
+        "room": 1,
+        "ramp": 1,
+        "egress_path": 1
+      },
+      "expected_entity_counts": {
+        "wall": 1,
+        "room": 1,
+        "ramp": 1,
+        "egress_path": 1
+      },
+      "status": "fail",
+      "expected_status": "fail",
+      "matched_expectation": true,
+      "findings": [
+        {
+          "rule": "room_label",
+          "severity": "warning",
+          "entity_id": "room-missing-label",
+          "message": "Room has no label.",
+          "recommendation": "Add a public-safe room label before downstream parsing."
+        },
+        {
+          "rule": "ramp_slope",
+          "severity": "error",
+          "entity_id": "ramp-short",
+          "message": "Ramp slope is 1:8.40; required minimum is 1:12.",
+          "recommendation": "Increase the ramp run to at least 120.0 in or reduce the rise before release."
+        },
+        {
+          "rule": "egress_width",
+          "severity": "error",
+          "entity_id": "egress-tight",
+          "message": "Egress width is 36.0 in; required minimum is 44.0 in.",
+          "recommendation": "Widen the path to at least 44.0 in and re-run the smoke fixture."
+        }
+      ]
+    }
+  ]
+}

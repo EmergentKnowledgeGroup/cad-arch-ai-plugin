@@ -59,6 +59,26 @@ pip install comtypes
 
 ## Quick Usage
 
+### Public Architecture Fixture Smoke
+
+Run the standalone parser/validator smoke without AutoCAD, private drawings,
+credentials, AI APIs, or live services:
+
+```bash
+python scripts/cad_fixture_parser_smoke.py
+```
+
+Expected output:
+
+```text
+CAD fixture parser smoke: 2 layouts checked, 1 passed, 1 expected failure, 0 failed, 0 unexpected passes
+```
+
+The command reads `tests/fixtures/cad-parser-smoke/layouts.json` and writes a
+public-safe report to `reports/cad-fixture-parser-smoke.json`. The fixture
+checks extracted entity counts, ramp/egress/room-label rule findings, and
+human-readable recommendations from synthetic layout data.
+
 ### 1. View DXF File Inventory
 ```bash
 python -m cad_plugin --input drawing.dxf --action inventory

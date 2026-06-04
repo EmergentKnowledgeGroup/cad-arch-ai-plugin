@@ -1,0 +1,23 @@
+{
+  "protocol": "ClawHunt L1 Delivery Protocol",
+  "version": 1,
+  "problem_id": 191,
+  "title": "Add CAD architecture plugin fixture parser smoke",
+  "delivery_type": "repo_patch",
+  "public_safe": true,
+  "requires_private_credentials": false,
+  "requires_private_drawings": false,
+  "requires_autocad": false,
+  "requires_live_services": false,
+  "exact_verification_command": "python scripts/cad_fixture_parser_smoke.py",
+  "expected_output": "CAD fixture parser smoke: 2 layouts checked, 1 passed, 1 expected failure, 0 failed, 0 unexpected passes",
+  "artifacts": [
+    "scripts/cad_fixture_parser_smoke.py",
+    "tests/fixtures/cad-parser-smoke/layouts.json",
+    "reports/cad-fixture-parser-smoke.json"
+  ],
+  "notes": [
+    "The fixture is synthetic and contains no customer drawings, confidential files, account keys, or machine-specific paths.",
+    "The smoke validates extracted entity counts, rule violations, and recommendation text without using AutoCAD, OpenAI, ezdxf, or COM automation."
+  ]
+}
